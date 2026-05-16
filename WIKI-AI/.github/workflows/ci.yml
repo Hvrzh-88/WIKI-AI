@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    name: Backend Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: wikiai-backend/package-lock.json
+      - run: npm ci
+        working-directory: wikiai-backend
+      - run: npm run build
+        working-directory: wikiai-backend
+
+  frontend:
+    name: Frontend Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: wikiai-frontend/package-lock.json
+      - run: npm ci
+        working-directory: wikiai-frontend
+      - run: npm run build
+        working-directory: wikiai-frontend
